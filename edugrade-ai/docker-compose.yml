@@ -3,12 +3,31 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    ports: ["8000:8000"]
-    env_file: .env
-    volumes: ["./data:/app/data"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8000"
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-hashing}
+      SENTIMENT_BACKEND: ${SENTIMENT_BACKEND:-lexicon}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    volumes:
+      - ./backend:/app/backend
+      - ./evaluation:/app/evaluation
+      - ./training:/app/training
+      - ./data:/app/data
+      - ./models:/app/models
   frontend:
     build: ./frontend
-    ports: ["5173:5173"]
+    ports:
+      - "5173:5173"
     environment:
-      - BACKEND_URL=http://backend:8000
-    depends_on: [backend]
+      BACKEND_URL: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend

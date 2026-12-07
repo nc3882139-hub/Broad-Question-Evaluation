@@ -23,7 +23,7 @@ async def lifespan(_):
 app = FastAPI(title=settings.APP_NAME,
               description="Intelligent Answer Sheet Evaluation & Student Response Analysis",
               version=settings.VERSION, lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+app.add_middleware(CORSMiddleware, allow_origins=settings.CORS_ORIGINS,
                    allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
 

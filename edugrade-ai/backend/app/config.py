@@ -19,6 +19,9 @@ class Settings:
     VERSION = "1.0.0"
     AUTH_ENABLED = os.getenv("AUTH_ENABLED", "false").lower() == "true"
     AUTH_ROLES = {"teacher", "admin", "student"}
+    CORS_ORIGINS = [origin.strip().rstrip("/") for origin in os.getenv(
+        "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",") if origin.strip()]
     MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(25 * 1024 * 1024)))
     MAX_PDF_PAGES = int(os.getenv("MAX_PDF_PAGES", "100"))
     MAX_IMAGE_DIMENSION = int(os.getenv("MAX_IMAGE_DIMENSION", "12000"))
